@@ -1,4 +1,4 @@
-connection_uri = "postgresql://postgres:ERohFjmI1P1Unchz@db.ljybraogjtthdiwdegaw.supabase.co:5432/postgres"
+# connection_uri = "postgresql://postgres:ERohFjmI1P1Unchz@db.ljybraogjtthdiwdegaw.supabase.co:5432/postgres"
 conn = "postgresql://postgres.ljybraogjtthdiwdegaw:ERohFjmI1P1Unchz@aws-1-us-west-2.pooler.supabase.com:6543/postgres"
 
 from sqlmodel import SQLModel, Field
