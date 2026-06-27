@@ -27,6 +27,10 @@ async def startup():
 async def shutdown():
     await database.disconnect()
 
+@app.get("/")
+async def entry():
+    return {"Hello":"World"}
+
 @app.post("/register/")
 async def register(user:UserCreate):
     query = users.select().where(users.c.username == user.username)
