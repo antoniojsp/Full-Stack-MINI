@@ -41,7 +41,7 @@ def signup(user:UserCreate, db: Session = Depends(get_db)):
 def login(user: UserCreate, db: Session = Depends(get_db)):
     db_user = db.query(User).filter(User.username == user.username).first()
     if not db_user or not verify_password(user.password, db_user.hashed_password):
-        raise HTTPException(status_code=404, detail="Invalid credentials")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
     access_token = create_access_token(data={"sub":db_user.username})
     return {"access_token":access_token, "token_type":"bearer", "user":db_user}
 
